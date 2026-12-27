@@ -59,10 +59,7 @@
                     </li>
                 </ul>
 
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <div class="d-none d-xl-inline-flex">
-                        @include('partials.realtime-clock')
-                    </div>
+                <div class="d-flex align-items-center gap-2">
                     @if ($navUser)
                         <div class="dropdown">
                             <button class="btn d-flex align-items-center gap-2 rounded-pill px-2 py-1 border bg-white shadow-sm dropdown-toggle btn-user-menu"

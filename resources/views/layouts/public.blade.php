@@ -43,10 +43,7 @@
                     </li>
                 </ul>
 
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <div class="d-none d-xl-inline-flex">
-                        @include('partials.realtime-clock')
-                    </div>
+                <div class="d-flex align-items-center gap-2">
                     @guest
                         <a href="{{ route('login') }}" class="btn btn-wb btn-nav-login rounded-pill fw-semibold">
                             Masuk / Daftar

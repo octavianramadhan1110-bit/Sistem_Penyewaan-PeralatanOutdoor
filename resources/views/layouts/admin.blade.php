@@ -74,10 +74,7 @@
                 <h5 class="fw-bold mb-0 text-dark">@yield('page-title', 'Dashboard Admin')</h5>
             </div>
 
-            <div class="d-flex align-items-center gap-2 flex-wrap">
-                <div class="d-none d-md-inline-flex">
-                    @include('partials.realtime-clock')
-                </div>
+            <div class="d-flex align-items-center">
                 <span class="badge admin-user-pill bg-wb-green-soft">
                     <i class="bi bi-shield-check me-1"></i> {{ Auth::user()->name }}
                 </span>
