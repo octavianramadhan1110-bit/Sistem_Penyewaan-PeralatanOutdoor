@@ -726,7 +726,7 @@ class KasirDashboardController extends Controller
                 $status = $paidAmount > 0 ? 'confirmed' : 'pending';
             }
 
-            $code    = 'WB-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
+            $code    = Booking::generateSequentialCode();
             $jaminan = $hasRentalItems
                 ? (trim((string) ($validated['jaminan'] ?? '')) ?: 'KTP Asli')
                 : 'Tanpa Jaminan (Sale Only)';

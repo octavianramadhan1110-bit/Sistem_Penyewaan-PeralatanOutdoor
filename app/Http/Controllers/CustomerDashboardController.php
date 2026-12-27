@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\Equipment;
 use App\Models\Setting;
 use Carbon\Carbon;
@@ -545,7 +546,7 @@ class CustomerDashboardController extends Controller
                 ];
             }
 
-            $code = 'WB-' . now()->format('Ymd') . '-' . strtoupper(Str::random(4));
+            $code = Booking::generateSequentialCode();
 
             // Gabungkan jam ambil, jaminan, dan catatan tambahan ke kolom notes tanpa mengubah migrasi
             $noteParts = [
