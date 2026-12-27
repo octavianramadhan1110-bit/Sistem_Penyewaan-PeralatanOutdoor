@@ -31,7 +31,7 @@ class SettingController extends Controller
     {
         $validated = $request->validate([
             'nama_toko'              => 'required|string|max:120',
-            'no_wa'                  => 'required|string|max:25',
+            'no_wa'                  => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
             'alamat_basecamp'        => 'required|string|max:255',
             'jam_operasional'        => 'required|string|max:100',
             'denda_tipe'             => 'required|in:persentase,nominal',
@@ -47,6 +47,7 @@ class SettingController extends Controller
             'qris_image'             => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'hapus_qris'             => 'nullable|boolean',
         ], [
+            'no_wa.regex'                      => 'Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit.',
             'denda_persen.required_if'         => 'Persentase denda per hari wajib diisi.',
             'denda_telat_per_hari.required_if' => 'Nominal denda per hari wajib diisi.',
             'accounts.required'                => 'Minimal harus ada 1 rekening tujuan pembayaran.',

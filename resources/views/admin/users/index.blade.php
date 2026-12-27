@@ -141,7 +141,7 @@
                     <div class="row g-2 mb-3">
                         <div class="col-6">
                             <label class="form-label small fw-semibold">No. HP / WhatsApp</label>
-                            <input type="text" name="no_hp" class="form-control" value="{{ $u->no_hp }}">
+                            <input type="tel" name="no_hp" class="form-control" value="{{ $u->no_hp }}" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" title="Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)">
                         </div>
                         <div class="col-6">
                             <label class="form-label small fw-semibold">Role Akses</label>
@@ -188,7 +188,7 @@
                 <div class="row g-2 mb-3">
                     <div class="col-6">
                         <label class="form-label small fw-semibold">No. HP / WhatsApp</label>
-                        <input type="text" name="no_hp" class="form-control" placeholder="0812...">
+                        <input type="tel" name="no_hp" class="form-control" placeholder="0812..." inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" title="Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)">
                     </div>
                     <div class="col-6">
                         <label class="form-label small fw-semibold">Role Akses</label>

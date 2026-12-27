@@ -66,8 +66,11 @@
                     </div>
                     <div class="mb-3">
                         <label for="walkinPhone" class="form-label small fw-semibold">Nomor HP / WhatsApp</label>
-                        <input type="text" name="walkin_phone" id="walkinPhone" value="{{ old('walkin_phone') }}"
-                               class="form-control form-control-sm" placeholder="081234567890">
+                        <input type="tel" name="walkin_phone" id="walkinPhone" value="{{ old('walkin_phone') }}"
+                               class="form-control form-control-sm" placeholder="081234567890"
+                               inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15"
+                               title="Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)">
                     </div>
                 </div>
 
