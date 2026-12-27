@@ -18,8 +18,8 @@
 
 <div class="d-flex">
     {{-- Sidebar Putih Desktop --}}
-    <aside class="admin-sidebar d-none d-lg-flex flex-column p-3 position-sticky top-0">
-        <div class="d-flex align-items-center gap-2 px-2 py-2 mb-3 border-bottom">
+    <aside class="admin-sidebar d-none d-lg-flex admin-sidebar-shell">
+        <div class="admin-brand-row">
             <img src="{{ asset('images/logo-wb.png') }}" alt="WB Adventure" class="admin-logo">
             <div>
                 <div class="font-display fw-bold text-dark lh-1">WB ADVENTURE</div>
@@ -54,19 +54,19 @@
             <a href="{{ url('/') }}" class="sidebar-link mb-1">
                 <i class="bi bi-box-arrow-up-right"></i> Lihat Beranda
             </a>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent">
-                    <i class="bi bi-box-arrow-left"></i> Keluar
-                </button>
-            </form>
+            <button type="button"
+                    class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent"
+                    data-bs-toggle="modal"
+                    data-bs-target="#logoutConfirmModal">
+                <i class="bi bi-box-arrow-left"></i> Keluar
+            </button>
         </div>
     </aside>
 
     {{-- Konten Utama --}}
     <div class="flex-grow-1 min-w-0">
         {{-- Topbar --}}
-        <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center sticky-top">
+        <header class="admin-topbar">
             <div class="d-flex align-items-center gap-2">
                 <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
                     <i class="bi bi-list fs-5"></i>
@@ -75,7 +75,7 @@
             </div>
 
             <div class="d-flex align-items-center">
-                <span class="badge rounded-pill px-3 py-2 bg-wb-green-soft fw-semibold">
+                <span class="badge admin-user-pill bg-wb-green-soft">
                     <i class="bi bi-shield-check me-1"></i> {{ Auth::user()->name }}
                 </span>
             </div>
@@ -84,21 +84,21 @@
         <main class="p-4">
             {{-- Alert Notifikasi --}}
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-sm" role="alert">
+                <div class="alert alert-success alert-dismissible fade show admin-alert-toast" role="alert">
                     <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show rounded-3 border-0 shadow-sm" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show admin-alert-toast" role="alert">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
             @if ($errors->any())
-                <div class="alert alert-danger alert-dismissible fade show rounded-3 border-0 shadow-sm" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show admin-alert-toast" role="alert">
                     <div class="fw-semibold mb-1"><i class="bi bi-exclamation-circle-fill me-2"></i>Periksa kembali input Anda:</div>
                     <ul class="mb-0 small">
                         @foreach ($errors->all() as $err)
@@ -130,13 +130,17 @@
         </div>
         <div class="border-top pt-2">
             <a href="{{ url('/') }}" class="sidebar-link mb-1"><i class="bi bi-box-arrow-up-right"></i> Lihat Beranda</a>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent"><i class="bi bi-box-arrow-left"></i> Keluar</button>
-            </form>
+            <button type="button"
+                    class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent"
+                    data-bs-toggle="modal"
+                    data-bs-target="#logoutConfirmModal">
+                <i class="bi bi-box-arrow-left"></i> Keluar
+            </button>
         </div>
     </div>
 </div>
+
+@include('partials.logout-modal')
 
 {{-- Modal Konfirmasi Hapus Bersama Modul Admin --}}
 <div class="modal fade" id="adminConfirmDeleteModal" tabindex="-1" aria-labelledby="adminConfirmDeleteModalLabel" aria-hidden="true">

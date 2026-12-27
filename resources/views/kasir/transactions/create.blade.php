@@ -71,6 +71,8 @@
                     </div>
                 </div>
 
+                <div class="crud-section-divider"><span>Jadwal Pengambilan (Create)</span></div>
+
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <label for="startDate" class="form-label small fw-semibold">Tanggal Ambil</label>
@@ -104,6 +106,15 @@
                     <input type="number" name="paid_amount" id="paidAmountInput" min="0"
                            value="{{ old('paid_amount', 0) }}" class="form-control form-control-sm">
                     <small class="text-muted fs-xs">Isi &gt; 0 jika pelanggan membayar langsung (otomatis berstatus terkonfirmasi).</small>
+                </div>
+
+                {{-- Pilihan metode pembayaran counter (aktif otomatis saat nominal > 0) --}}
+                <div id="paymentMethodGroup" class="mb-3 {{ (int) old('paid_amount', 0) > 0 ? '' : 'd-none' }}">
+                    <label for="paymentMethodSelect" class="form-label small fw-semibold">Metode Pembayaran</label>
+                    <select name="payment_method" id="paymentMethodSelect" class="form-select form-select-sm">
+                        <option value="cash" {{ old('payment_method', 'cash') === 'cash' ? 'selected' : '' }}>Cash / Tunai</option>
+                        <option value="transfer" {{ old('payment_method') === 'transfer' ? 'selected' : '' }}>Transfer</option>
+                    </select>
                 </div>
 
                 <div class="mb-3">
@@ -157,7 +168,7 @@
                                     <td class="fw-semibold small text-dark">
                                         {{ $eq->name }}
                                         @if ($isSaleEq)
-                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle ms-1 fs-xs">Beli Putus</span>
+                                            <span class="badge kasir-sale-badge">Beli Putus</span>
                                         @endif
                                     </td>
                                     <td><span class="text-muted fs-xs">{{ $eq->category->name ?? '-' }}</span></td>

@@ -30,6 +30,8 @@
                     <small class="text-muted">{{ $booking->customer_phone ?: '-' }}</small>
                 </div>
 
+                <div class="crud-section-divider"><span>Perbarui Jadwal &amp; Catatan (Update)</span></div>
+
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <label for="editStartDate" class="form-label small fw-semibold">Tanggal Ambil</label>
@@ -110,7 +112,7 @@
                                     <td class="fw-semibold small text-dark">
                                         {{ $eq->name }}
                                         @if ($isSaleEq)
-                                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle ms-1 fs-xs">Beli Putus</span>
+                                            <span class="badge kasir-sale-badge">Beli Putus</span>
                                         @endif
                                     </td>
                                     <td><span class="text-muted fs-xs">{{ $eq->category->name ?? '-' }}</span></td>

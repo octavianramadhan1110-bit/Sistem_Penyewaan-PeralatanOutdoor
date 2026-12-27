@@ -714,19 +714,16 @@ class OwnerDashboardController extends Controller
      */
     public function exportCsv(Request $request): StreamedResponse
     {
-        [$startDate, $endDate, $statusFilter, $periodMode, $bookings] = $this->queryFilteredReport($request);
+        // Samakan destrukturisasi 6 variabel dari queryFilteredReport() agar metadata periode ikut terbawa.
+        [$startDate, $endDate, $statusFilter, $periodMode, $bookings, $periodMeta] = $this->queryFilteredReport($request);
 
-        $fileName = $periodMode === 'all'
-            ? sprintf('laporan-wb-adventure-semua-periode-%s.csv', now()->format('Ymd'))
-            : sprintf('laporan-wb-adventure-%s-sd-%s.csv', $startDate, $endDate);
+        $fileName = sprintf('laporan-wb-adventure-%s-sd-%s.csv', $startDate, $endDate);
 
-        return response()->streamDownload(function () use ($bookings, $startDate, $endDate, $statusFilter, $periodMode) {
+        return response()->streamDownload(function () use ($bookings, $startDate, $endDate, $statusFilter, $periodMeta) {
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF");
 
-            $periodText = $periodMode === 'all'
-                ? 'Semua Periode Transaksi'
-                : ($startDate . ' s/d ' . $endDate);
+            $periodText = ($periodMeta['periodDisplay'] ?? ($startDate . ' s/d ' . $endDate)) . ' (berdasarkan tanggal mulai sewa)';
 
             fputcsv($handle, ['LAPORAN TRANSAKSI PENYEWAAN - WB ADVENTURE']);
             fputcsv($handle, ['Periode', $periodText]);
@@ -942,6 +939,9 @@ class OwnerDashboardController extends Controller
                 'penalty_total' => 'Rp ' . number_format($booking->penalty_sum, 0, ',', '.'),
                 'grand_total'   => 'Rp ' . number_format($booking->grand_total, 0, ',', '.'),
                 'unpaid_due'    => 'Rp ' . number_format($booking->unpaid_due, 0, ',', '.'),
+                // Nilai numerik & status batal untuk menentukan tampilan baris Sisa Tagihan di modal
+                'unpaid_amount' => (int) $booking->unpaid_due,
+                'is_cancelled'  => $isCancelled,
                 'items'         => $booking->items->map(fn ($i) => [
                     'name'     => $i->equipment->name ?? 'Alat #' . $i->equipment_id,
                     'qty'      => $i->qty,
@@ -979,7 +979,7 @@ class OwnerDashboardController extends Controller
             Booking::MENUNGGU_PEMBAYARAN => 'Menunggu Pembayaran',
             Booking::MENUNGGU_VERIFIKASI => 'Menunggu Verifikasi',
             Booking::DIKONFIRMASI        => 'Dikonfirmasi',
-            Booking::DIAMBIL             => 'Sedang Dipinjam',
+            Booking::DIAMBIL             => 'Sedang Disewa',
             Booking::SELESAI             => 'Selesai',
             Booking::DIBATALKAN          => 'Dibatalkan',
         ];
@@ -1000,8 +1000,8 @@ class OwnerDashboardController extends Controller
                 'label' => 'Dikonfirmasi',
                 'badge' => 'bg-info-subtle text-info-emphasis border border-info-subtle',
             ],
-            Booking::DIAMBIL, 'ongoing' => [
-                'label' => 'Sedang Dipinjam',
+            Booking::DIAMBIL, 'ongoing', 'disewa' => [
+                'label' => 'Sedang Disewa',
                 'badge' => 'bg-primary-subtle text-primary-emphasis border border-primary-subtle',
             ],
             Booking::SELESAI, 'completed' => [

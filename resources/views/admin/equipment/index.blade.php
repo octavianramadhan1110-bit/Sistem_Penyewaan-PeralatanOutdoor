@@ -31,7 +31,7 @@
             </form>
         </div>
 
-        <div class="col-lg-4 text-lg-end">
+        <div class="col-lg-4 text-lg-end border-start-lg">
             <button type="button" class="btn btn-sm btn-wb admin-btn-add"
                     data-bs-toggle="modal" data-bs-target="#addEquipmentModal">
                 <i class="bi bi-plus-lg me-1"></i> Tambah Alat Baru
@@ -39,6 +39,8 @@
         </div>
     </div>
 </div>
+
+<div class="crud-section-divider"><span>Katalog Inventaris (Read)</span></div>
 
 {{-- Grid Katalog 4 Kolom --}}
 <div class="row g-3">
@@ -59,17 +61,17 @@
                     @if ($photoUrl)
                         <img src="{{ $photoUrl }}" alt="{{ $item->name }}" class="w-100 h-100 object-fit-cover">
                     @else
-                        <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                        <div class="admin-eq-empty-thumb">
                             <i class="bi bi-image fs-1"></i>
                         </div>
                     @endif
-                    <span class="badge position-absolute top-0 start-0 m-2 badge-stok-admin">
+                    <span class="badge admin-eq-badge-tl badge-stok-admin">
                         Siap: {{ $item->available_stock ?? $item->stock_total }} / {{ $item->stock_total }}
                         @if (($item->booked_stock ?? 0) > 0)
                             &bull; {{ $item->booked_stock }} {{ $isSaleOnly ? 'terjual' : 'disewa' }}
                         @endif
                     </span>
-                    <span class="badge position-absolute top-0 end-0 m-2 {{ $item->is_active ? 'bg-success' : 'bg-secondary' }}">
+                    <span class="badge admin-eq-badge-tr {{ $item->is_active ? 'bg-success' : 'bg-secondary' }}">
                         {{ $item->is_active ? 'Aktif' : 'Nonaktif' }}
                     </span>
                 </div>
@@ -81,7 +83,7 @@
                             {{ $item->category->name ?? 'Tanpa Kategori' }}
                         </small>
                         @if ($isSaleOnly)
-                            <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle fs-xs">
+                            <span class="badge admin-eq-type-badge">
                                 Beli Putus
                             </span>
                         @endif
@@ -91,24 +93,27 @@
                         {{ \Illuminate\Support\Str::limit($item->description ?? 'Tidak ada deskripsi.', 75) }}
                     </p>
 
-                    <div class="admin-eq-foot">
+                    <div class="admin-eq-foot border-top pt-2 mt-2">
                         <div>
-                            <span class="fw-bold text-dark">Rp {{ number_format($item->price_per_day, 0, ',', '.') }}</span>
+                            <span class="fw-bold text-dark">Rp{{ number_format($item->price_per_day, 0, ',', '.') }}</span>
                             <small class="text-muted">{{ $isSaleOnly ? '/unit' : '/24j' }}</small>
                         </div>
 
-                        <div class="d-flex gap-1">
-                            <button type="button" class="btn btn-sm btn-outline-wb" data-bs-toggle="modal" data-bs-target="#editEquipmentModal{{ $item->id }}">
+                        <div class="d-flex align-items-center gap-1">
+                            <button type="button" class="btn btn-sm btn-outline-wb" data-bs-toggle="modal" data-bs-target="#editEquipmentModal{{ $item->id }}" title="Edit Alat">
                                 <i class="bi bi-pencil"></i>
                             </button>
-                            <button type="button"
-                                    class="btn btn-sm btn-outline-danger"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#adminConfirmDeleteModal"
-                                    data-action="{{ route('admin.equipment.destroy', $item->id) }}"
-                                    data-label="alat {{ $item->name }}">
-                                <i class="bi bi-trash"></i>
-                            </button>
+                            <span class="crud-action-sep">
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#adminConfirmDeleteModal"
+                                        data-action="{{ route('admin.equipment.destroy', $item->id) }}"
+                                        data-label="alat {{ $item->name }}"
+                                        title="Hapus Alat">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </span>
                         </div>
                     </div>
                 </div>

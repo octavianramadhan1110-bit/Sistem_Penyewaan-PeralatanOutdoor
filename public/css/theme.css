@@ -13,11 +13,11 @@
     --wb-orange-hover: #D95314;
     --wb-orange-soft: #FFF3E0;
     --wb-orange-light: #FFA06B;
-    --wb-bg-soft: #F8F9F7;
-    --wb-heading: #1C241E;
+    --wb-bg-soft: #F8FAFC;
+    --wb-heading: #0F172A;
     --wb-text: #334155;
     --wb-muted: #64748B;
-    --wb-border: #E5E7EB;
+    --wb-border: #E2E8F0;
     --wb-shadow-sm: 0 2px 12px rgba(21, 41, 27, 0.04);
     --wb-shadow-md: 0 10px 26px rgba(21, 41, 27, 0.07);
 
@@ -129,4 +129,59 @@ body {
 .bg-wb-orange-soft {
     background-color: var(--wb-orange-soft);
     color: var(--wb-orange);
+}
+
+/* Angka Sejajar (Tabular Nums) untuk KPI, Nominal Harga, & Tabel */
+.admin-stat-card h3,
+.owner-kpi-value,
+.table td,
+.table th,
+.badge {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Haluskan Border Kartu Bertingkat (Anti-Slop DESIGN.md) */
+.card-clean .account-row-card,
+.card-clean .qris-preview-box,
+.modal-content .border.rounded-3 {
+    border-color: rgba(226, 232, 240, 0.75) !important;
+    background-color: #F8FAFC;
+    box-shadow: none;
+}
+
+/* Separator Visual Konsisten untuk Bagian CRUD (Create, Read, Update, Delete) */
+.crud-divider {
+    border: 0;
+    border-top: 1px dashed #cbd5e1;
+    margin: 1.25rem 0;
+    opacity: 1;
+}
+
+.crud-section-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+}
+
+.crud-section-divider::before,
+.crud-section-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #e2e8f0;
+}
+
+.crud-action-sep {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding-left: 0.5rem;
+    margin-left: 0.25rem;
+    border-left: 1px solid #cbd5e1;
 }

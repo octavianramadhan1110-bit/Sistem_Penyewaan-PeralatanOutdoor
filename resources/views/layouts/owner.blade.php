@@ -17,8 +17,8 @@
 <body>
 
 <div class="d-flex">
-    <aside class="owner-sidebar d-none d-lg-flex flex-column p-3 position-sticky top-0 no-print">
-        <div class="d-flex align-items-center gap-2 px-2 py-2 mb-3 border-bottom">
+    <aside class="owner-sidebar d-none d-lg-flex owner-sidebar-shell no-print">
+        <div class="owner-brand-row">
             <img src="{{ asset('images/logo-wb.png') }}" alt="WB Adventure" class="owner-logo">
             <div>
                 <div class="font-display fw-bold text-dark lh-1">WB ADVENTURE</div>
@@ -42,17 +42,17 @@
             <a href="{{ url('/') }}" class="sidebar-link mb-1">
                 <i class="bi bi-box-arrow-up-right"></i> Beranda
             </a>
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent">
-                    <i class="bi bi-box-arrow-left"></i> Keluar
-                </button>
-            </form>
+            <button type="button"
+                    class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent"
+                    data-bs-toggle="modal"
+                    data-bs-target="#logoutConfirmModal">
+                <i class="bi bi-box-arrow-left"></i> Keluar
+            </button>
         </div>
     </aside>
 
     <div class="flex-grow-1 min-w-0 owner-main-wrap">
-        <header class="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center sticky-top owner-topbar no-print">
+        <header class="owner-topbar no-print">
             <div class="d-flex align-items-center gap-2">
                 <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#ownerMobileSidebar">
                     <i class="bi bi-list fs-5"></i>
@@ -61,7 +61,7 @@
             </div>
 
             <div class="d-flex align-items-center">
-                <span class="badge rounded-pill px-3 py-2 bg-wb-green-soft fw-semibold">
+                <span class="badge owner-user-pill bg-wb-green-soft">
                     <i class="bi bi-person-badge me-1"></i> {{ Auth::user()->name }}
                 </span>
             </div>
@@ -69,14 +69,14 @@
 
         <main class="p-4 owner-content-body">
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show rounded-3 border-0 shadow-sm no-print" role="alert">
+                <div class="alert alert-success alert-dismissible fade show owner-alert-toast no-print" role="alert">
                     <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show rounded-3 border-0 shadow-sm no-print" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show owner-alert-toast no-print" role="alert">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ session('error') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
@@ -104,14 +104,18 @@
                 <i class="bi bi-box-arrow-up-right"></i> Beranda
             </a>
         </div>
-        <form action="{{ route('logout') }}" method="POST" class="border-top pt-2">
-            @csrf
-            <button type="submit" class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent">
+        <div class="border-top pt-2">
+            <button type="button"
+                    class="sidebar-link sidebar-logout-btn w-100 border-0 bg-transparent"
+                    data-bs-toggle="modal"
+                    data-bs-target="#logoutConfirmModal">
                 <i class="bi bi-box-arrow-left"></i> Keluar
             </button>
-        </form>
+        </div>
     </div>
 </div>
+
+@include('partials.logout-modal')
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>

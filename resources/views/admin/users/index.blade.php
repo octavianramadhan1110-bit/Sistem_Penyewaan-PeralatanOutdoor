@@ -10,19 +10,19 @@
         {{-- Filter Role --}}
         <div class="d-flex flex-wrap gap-1">
             @php $activeRole = request('role', ''); @endphp
-            <a href="{{ route('admin.users.index') }}" class="btn btn-sm {{ $activeRole === '' ? 'btn-dark' : 'btn-outline-secondary' }}">
+            <a href="{{ route('admin.users.index') }}" class="admin-role-pill {{ $activeRole === '' ? 'active' : '' }}">
                 Semua ({{ $roleCounts['all'] }})
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="btn btn-sm {{ $activeRole === 'admin' ? 'btn-dark' : 'btn-outline-secondary' }}">
+            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="admin-role-pill {{ $activeRole === 'admin' ? 'active' : '' }}">
                 Admin ({{ $roleCounts['admin'] }})
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'kasir']) }}" class="btn btn-sm {{ $activeRole === 'kasir' ? 'btn-dark' : 'btn-outline-secondary' }}">
+            <a href="{{ route('admin.users.index', ['role' => 'kasir']) }}" class="admin-role-pill {{ $activeRole === 'kasir' ? 'active' : '' }}">
                 Kasir ({{ $roleCounts['kasir'] }})
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'owner']) }}" class="btn btn-sm {{ $activeRole === 'owner' ? 'btn-dark' : 'btn-outline-secondary' }}">
+            <a href="{{ route('admin.users.index', ['role' => 'owner']) }}" class="admin-role-pill {{ $activeRole === 'owner' ? 'active' : '' }}">
                 Owner ({{ $roleCounts['owner'] }})
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'pelanggan']) }}" class="btn btn-sm {{ $activeRole === 'pelanggan' ? 'btn-dark' : 'btn-outline-secondary' }}">
+            <a href="{{ route('admin.users.index', ['role' => 'pelanggan']) }}" class="admin-role-pill {{ $activeRole === 'pelanggan' ? 'active' : '' }}">
                 Pelanggan ({{ $roleCounts['pelanggan'] }})
             </a>
         </div>
@@ -45,6 +45,8 @@
             <button type="submit" class="btn btn-sm btn-outline-dark w-100">Cari</button>
         </div>
     </form>
+
+    <div class="crud-section-divider"><span>Daftar Pengguna (Read)</span></div>
 
     <div class="table-responsive">
         <table class="table table-hover align-middle small mb-0">
@@ -88,18 +90,21 @@
                         </td>
                         <td class="text-muted">{{ $u->created_at?->format('d M Y') }}</td>
                         <td class="text-end">
-                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $u->id }}">
+                            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editUserModal{{ $u->id }}" title="Edit Pengguna">
                                 <i class="bi bi-pencil"></i>
                             </button>
                             @if ($u->id !== auth()->id())
-                                <button type="button"
-                                        class="btn btn-sm btn-outline-danger"
-                                        data-bs-toggle="modal"
-                                        data-bs-target="#adminConfirmDeleteModal"
-                                        data-action="{{ route('admin.users.destroy', $u->id) }}"
-                                        data-label="akun {{ $u->name }}">
-                                    <i class="bi bi-trash"></i>
-                                </button>
+                                <span class="crud-action-sep">
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#adminConfirmDeleteModal"
+                                            data-action="{{ route('admin.users.destroy', $u->id) }}"
+                                            data-label="akun {{ $u->name }}"
+                                            title="Hapus Pengguna">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </span>
                             @endif
                         </td>
                     </tr>
