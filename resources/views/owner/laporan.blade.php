@@ -260,7 +260,16 @@
                             </div>
                         </td>
                         <td>
-                            <div class="fw-semibold text-dark">{{ $booking->user->name ?? '-' }}</div>
+                            @php $repBadge = $customerReputationMap[$booking->user_id] ?? null; @endphp
+                            <div class="fw-semibold text-dark">
+                                {{ $booking->user->name ?? '-' }}
+                                @if (!empty($repBadge))
+                                    <span class="badge {{ $repBadge['badge_class'] }} ms-1 no-print"
+                                          title="{{ $repBadge['title'] }}">
+                                        {{ $repBadge['label'] }}
+                                    </span>
+                                @endif
+                            </div>
                             <div class="text-muted fs-xs text-truncate owner-item-summary" title="{{ $booking->items_inline }}">
                                 {{ $booking->items_inline ?: '-' }}
                             </div>

@@ -154,6 +154,9 @@ class KasirDashboardController extends Controller
             ->whereIn('status', ['cancelled', 'dibatalkan'])
             ->count();
 
+        $reputationMap      = User::customerReputationMap([$booking->user_id]);
+        $customerReputation = $reputationMap[$booking->user_id] ?? null;
+
         $totalVerified = (int) $payments->whereIn('status', ['valid', 'verified'])->sum('amount');
         $totalPenalty  = (int) $penalties->sum('amount');
         $remaining     = max(0, ((int) $booking->total_price + $totalPenalty) - $totalVerified);
@@ -202,6 +205,7 @@ class KasirDashboardController extends Controller
             'autoLateFee',
             'operational',
             'customerCancelCount',
+            'customerReputation',
             'customerWaUrl',
             'defaultJaminan',
             'lastNoIdentitas',
@@ -1008,7 +1012,9 @@ class KasirDashboardController extends Controller
                 ->groupBy('booking_id')
                 ->pluck('total', 'booking_id');
 
-        return $bookings->map(function ($b) use ($paymentsByBooking, $itemsByBooking, $cancelCountByUser, $penaltiesByBooking) {
+        $reputationMap = User::customerReputationMap($userIds);
+
+        return $bookings->map(function ($b) use ($paymentsByBooking, $itemsByBooking, $cancelCountByUser, $penaltiesByBooking, $reputationMap) {
             $payList    = $paymentsByBooking->get($b->id, collect());
             $latestPay  = $payList->first();
             $items      = $itemsByBooking->get($b->id, collect());
@@ -1022,6 +1028,7 @@ class KasirDashboardController extends Controller
             })->implode(', ');
             $b->is_sale_only          = $items->isNotEmpty() && $items->every(fn ($i) => ($i->type ?? 'sewa') === Equipment::TYPE_JUAL);
             $b->customer_cancel_count = (int) ($cancelCountByUser[$b->user_id] ?? 0);
+            $b->reputation_badge      = $reputationMap[$b->user_id] ?? null;
             $b->paid_amount           = $paidAmount;
             $b->penalty_total         = $penaltySum;
             $b->remaining_amount      = max(0, ((int) $b->total_price + $penaltySum) - $paidAmount);
