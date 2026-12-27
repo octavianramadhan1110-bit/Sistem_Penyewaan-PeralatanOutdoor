@@ -54,9 +54,14 @@ class UserController extends Controller
                 ->groupBy('user_id')
                 ->pluck('total', 'user_id');
 
-        $users = $users->map(function (User $user) use ($bookingCounts, $cancelCounts) {
-            $user->booking_count = (int) ($bookingCounts[$user->id] ?? 0);
-            $user->cancel_count  = (int) ($cancelCounts[$user->id] ?? 0);
+        $reputationMap = User::customerReputationMap($userIds);
+
+        $users = $users->map(function (User $user) use ($bookingCounts, $cancelCounts, $reputationMap) {
+            $user->booking_count    = (int) ($bookingCounts[$user->id] ?? 0);
+            $user->cancel_count     = (int) ($cancelCounts[$user->id] ?? 0);
+            $user->reputation_badge = $user->role === 'pelanggan'
+                ? ($reputationMap[$user->id] ?? null)
+                : null;
 
             return $user;
         });

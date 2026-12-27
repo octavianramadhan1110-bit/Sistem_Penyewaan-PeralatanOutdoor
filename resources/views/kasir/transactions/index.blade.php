@@ -92,8 +92,11 @@
                         <td>
                             <div class="fw-semibold small text-dark">
                                 {{ $trx->customer_name }}
-                                @if (($trx->customer_cancel_count ?? 0) >= 3)
-                                    <span class="badge bg-danger-subtle text-danger-emphasis ms-1">Sering Batal ({{ $trx->customer_cancel_count }}x)</span>
+                                @if (!empty($trx->reputation_badge))
+                                    <span class="badge {{ $trx->reputation_badge['badge_class'] }} ms-1"
+                                          title="{{ $trx->reputation_badge['title'] }}">
+                                        {{ $trx->reputation_badge['label'] }}
+                                    </span>
                                 @endif
                             </div>
                             <div class="text-muted fs-xs">{{ $trx->customer_phone ?: '-' }}</div>

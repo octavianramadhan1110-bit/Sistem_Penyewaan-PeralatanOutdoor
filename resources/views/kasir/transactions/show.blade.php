@@ -87,8 +87,11 @@
                     </div>
                     <div class="small text-muted">
                         <strong class="text-dark">{{ $booking->customer_name }}</strong>
-                        @if (($customerCancelCount ?? 0) >= 3)
-                            <span class="badge bg-danger-subtle text-danger-emphasis ms-1">Sering Batal ({{ $customerCancelCount }}x)</span>
+                        @if (!empty($customerReputation))
+                            <span class="badge {{ $customerReputation['badge_class'] }} ms-1"
+                                  title="{{ $customerReputation['title'] }}">
+                                {{ $customerReputation['label'] }}
+                            </span>
                         @endif
                         &bull; {{ $booking->customer_phone ?: '-' }}
                     </div>

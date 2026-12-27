@@ -79,9 +79,10 @@
                         <td>
                             @if ($u->role === 'pelanggan')
                                 <span class="text-muted">{{ $u->booking_count ?? 0 }} booking</span>
-                                @if (($u->cancel_count ?? 0) >= 3)
-                                    <span class="badge bg-danger-subtle text-danger-emphasis ms-1">
-                                        Sering Batal ({{ $u->cancel_count }}x)
+                                @if (!empty($u->reputation_badge))
+                                    <span class="badge {{ $u->reputation_badge['badge_class'] }} ms-1"
+                                          title="{{ $u->reputation_badge['title'] }}">
+                                        {{ $u->reputation_badge['label'] }}
                                     </span>
                                 @endif
                             @else

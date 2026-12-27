@@ -665,8 +665,9 @@ class OwnerDashboardController extends Controller
         $stockTotalRevenue   = (int) $stockRows->sum('revenue_total');
         $lowStockTotalCount  = $stockRows->filter(fn ($r) => $r['is_active'] && $r['available_qty'] <= 1)->count();
 
-        $operationalInfo = Setting::operationalInfo();
-        $statusOptions   = $this->statusFilterOptions();
+        $operationalInfo       = Setting::operationalInfo();
+        $statusOptions         = $this->statusFilterOptions();
+        $customerReputationMap = User::customerReputationMap($bookings->pluck('user_id')->all());
 
         $mode           = $periodMeta['mode'];
         $selectedMonth  = $periodMeta['selectedMonth'];
@@ -705,7 +706,8 @@ class OwnerDashboardController extends Controller
             'stockTotalAvailable',
             'stockTotalRevenue',
             'lowStockTotalCount',
-            'operationalInfo'
+            'operationalInfo',
+            'customerReputationMap'
         ));
     }
 
