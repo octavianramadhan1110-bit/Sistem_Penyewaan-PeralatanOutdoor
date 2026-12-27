@@ -443,7 +443,7 @@
 
                                         <div class="col-md-6">
                                             <label class="form-label small fw-semibold text-dark">No. WhatsApp / HP</label>
-                                            <input type="text" name="no_hp" class="form-control" value="{{ old('no_hp', $user->no_hp) }}" required>
+                                            <input type="tel" name="no_hp" class="form-control" value="{{ old('no_hp', $user->no_hp) }}" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" title="Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)" required>
                                         </div>
 
                                         <div class="col-12">

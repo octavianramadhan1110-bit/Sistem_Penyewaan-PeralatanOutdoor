@@ -64,7 +64,7 @@
                                             <span class="input-group-text text-muted ps-3">
                                                 <i class="bi bi-whatsapp"></i>
                                             </span>
-                                            <input type="text" name="no_hp" value="{{ old('no_hp') }}" class="form-control ps-1" placeholder="08xxxxxxxxxx" required>
+                                            <input type="tel" name="no_hp" value="{{ old('no_hp') }}" class="form-control ps-1" placeholder="08xxxxxxxxxx" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" title="Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)" required>
                                         </div>
                                     </div>
                                 </div>

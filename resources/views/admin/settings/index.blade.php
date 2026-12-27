@@ -78,7 +78,7 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label setting-label">WhatsApp Admin (Awali 62)</label>
-                        <input type="text" name="no_wa" class="form-control" value="{{ old('no_wa', $settings['no_wa']) }}" required>
+                        <input type="tel" name="no_wa" class="form-control" value="{{ old('no_wa', $settings['no_wa']) }}" inputmode="numeric" pattern="[0-9]{10,15}" minlength="10" maxlength="15" title="Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 15)" required>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label setting-label">Jam Operasional</label>

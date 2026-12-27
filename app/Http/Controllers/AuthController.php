@@ -96,8 +96,11 @@ class AuthController extends Controller
         $validated = $request->validate([
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'unique:users,email'],
-            'no_hp'    => ['required', 'string', 'max:20'],
+            'no_hp'    => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
             'password' => ['required', 'min:6', 'confirmed'],
+        ], [
+            'no_hp.required' => 'Nomor WhatsApp/HP wajib diisi.',
+            'no_hp.regex'    => 'Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit.',
         ]);
 
         $guestCart = $request->session()->get('keranjang', []);

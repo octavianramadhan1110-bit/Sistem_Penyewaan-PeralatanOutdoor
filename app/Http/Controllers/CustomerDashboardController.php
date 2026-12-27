@@ -96,11 +96,12 @@ class CustomerDashboardController extends Controller
 
         $request->validate([
             'name'     => ['required', 'string', 'max:255'],
-            'no_hp'    => ['required', 'string', 'max:20'],
+            'no_hp'    => ['required', 'string', 'regex:/^[0-9]{10,15}$/'],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
         ], [
             'name.required'      => 'Nama lengkap wajib diisi.',
             'no_hp.required'     => 'Nomor WhatsApp/HP wajib diisi.',
+            'no_hp.regex'        => 'Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit.',
             'password.min'       => 'Password baru minimal 6 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);

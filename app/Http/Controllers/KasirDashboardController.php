@@ -630,7 +630,7 @@ class KasirDashboardController extends Controller
             'customer_mode' => ['required', 'in:existing,walkin'],
             'user_id'       => ['required_if:customer_mode,existing', 'nullable', 'exists:users,id'],
             'walkin_name'   => ['required_if:customer_mode,walkin', 'nullable', 'string', 'max:120'],
-            'walkin_phone'  => ['required_if:customer_mode,walkin', 'nullable', 'string', 'max:20'],
+            'walkin_phone'  => ['required_if:customer_mode,walkin', 'nullable', 'string', 'regex:/^[0-9]{10,15}$/'],
             'start_date'    => ['required', 'date'],
             'end_date'      => ['required', 'date', 'after_or_equal:start_date'],
             'jam_sewa'      => ['nullable', 'date_format:H:i'],
@@ -644,6 +644,7 @@ class KasirDashboardController extends Controller
             'end_date.after_or_equal'  => 'Tanggal kembali tidak boleh sebelum tanggal ambil.',
             'walkin_name.required_if'  => 'Nama pelanggan walk-in wajib diisi.',
             'walkin_phone.required_if' => 'Nomor HP/WA pelanggan walk-in wajib diisi.',
+            'walkin_phone.regex'       => 'Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit.',
         ]);
 
         $selectedItems = collect($validated['items'])

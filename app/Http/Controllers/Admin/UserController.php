@@ -80,11 +80,12 @@ class UserController extends Controller
         $validated = $request->validate([
             'name'     => 'required|string|max:120',
             'email'    => 'required|email|max:150|unique:users,email',
-            'no_hp'    => 'nullable|string|max:20',
+            'no_hp'    => ['nullable', 'string', 'regex:/^[0-9]{10,15}$/'],
             'role'     => ['required', Rule::in(['owner', 'admin', 'kasir', 'pelanggan'])],
             'password' => 'required|string|min:6',
         ], [
             'email.unique' => 'Email tersebut sudah digunakan akun lain.',
+            'no_hp.regex'  => 'Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit.',
             'password.min' => 'Password minimal 6 karakter.',
         ]);
 
@@ -107,11 +108,12 @@ class UserController extends Controller
         $validated = $request->validate([
             'name'     => 'required|string|max:120',
             'email'    => ['required', 'email', 'max:150', Rule::unique('users', 'email')->ignore($user->id)],
-            'no_hp'    => 'nullable|string|max:20',
+            'no_hp'    => ['nullable', 'string', 'regex:/^[0-9]{10,15}$/'],
             'role'     => ['required', Rule::in(['owner', 'admin', 'kasir', 'pelanggan'])],
             'password' => 'nullable|string|min:6',
         ], [
             'email.unique' => 'Email tersebut sudah digunakan akun lain.',
+            'no_hp.regex'  => 'Nomor WhatsApp/HP harus berupa angka, 10 - 15 digit.',
             'password.min' => 'Password baru minimal 6 karakter.',
         ]);
 
