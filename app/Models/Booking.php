@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 // Model transaksi penyewaan dan pembelian perlengkapan outdoor.
 class Booking extends Model
@@ -48,5 +49,31 @@ class Booking extends Model
     public function penalties(): HasMany
     {
         return $this->hasMany(Penalty::class);
+    }
+
+    /**
+     * Membuat kode booking berurutan per hari: WB-YYYYMMDD-0001, 0002, dst.
+     * Dipanggil di dalam DB::transaction agar aman dari duplikasi saat request bersamaan.
+     */
+    public static function generateSequentialCode(): string
+    {
+        $prefix = 'WB-' . now()->format('Ymd') . '-';
+
+        $existingCodes = DB::table('bookings')
+            ->where('code', 'like', $prefix . '%')
+            ->lockForUpdate()
+            ->pluck('code');
+
+        $maxSequence = 0;
+        foreach ($existingCodes as $existingCode) {
+            $suffix = substr((string) $existingCode, strlen($prefix));
+            if ($suffix !== '' && ctype_digit($suffix)) {
+                $maxSequence = max($maxSequence, (int) $suffix);
+            }
+        }
+
+        $nextSequence = $maxSequence + 1;
+
+        return $prefix . str_pad((string) $nextSequence, 4, '0', STR_PAD_LEFT);
     }
 }
