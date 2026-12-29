@@ -164,7 +164,7 @@
                     <div class="row g-2 mb-3">
                         <div class="col-6">
                             <label class="form-label small fw-semibold">Harga Sewa / Jual (Rp)</label>
-                            <input type="number" name="price_per_day" class="form-control" value="{{ $item->price_per_day }}" min="0" required>
+                            <input type="text" inputmode="numeric" name="price_per_day" class="form-control js-rupiah-input" value="{{ $item->price_per_day }}" required>
                         </div>
                         <div class="col-6">
                             <label class="form-label small fw-semibold">Total Stok Unit</label>
@@ -228,7 +228,7 @@
                 <div class="row g-2 mb-3">
                     <div class="col-6">
                         <label class="form-label small fw-semibold">Harga Sewa / Jual (Rp)</label>
-                        <input type="number" name="price_per_day" class="form-control" placeholder="35000" min="0" required>
+                        <input type="text" inputmode="numeric" name="price_per_day" class="form-control js-rupiah-input" placeholder="35.000" required>
                     </div>
                     <div class="col-6">
                         <label class="form-label small fw-semibold">Total Stok Unit</label>

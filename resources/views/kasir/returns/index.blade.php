@@ -149,18 +149,18 @@
                 <div class="row g-2 mb-2">
                     <div class="col-6">
                         <label for="returnDendaTelatInput" class="form-label small fw-semibold">Denda Telat (Rp)</label>
-                        <input type="number" name="denda_telat" id="returnDendaTelatInput" min="0" value="0" class="form-control form-control-sm">
+                        <input type="text" inputmode="numeric" name="denda_telat" id="returnDendaTelatInput" value="0" class="form-control form-control-sm js-rupiah-input">
                     </div>
                     <div class="col-6">
                         <label for="returnDendaRusakInput" class="form-label small fw-semibold">Denda Rusak (Rp)</label>
-                        <input type="number" name="denda_rusak" id="returnDendaRusakInput" min="0" value="0" class="form-control form-control-sm">
+                        <input type="text" inputmode="numeric" name="denda_rusak" id="returnDendaRusakInput" value="0" class="form-control form-control-sm js-rupiah-input">
                     </div>
                 </div>
 
                 <div class="row g-2 mb-2">
                     <div class="col-6">
                         <label for="returnPelunasanInput" class="form-label small fw-semibold">Pelunasan Diterima (Rp)</label>
-                        <input type="number" name="pelunasan_amount" id="returnPelunasanInput" min="0" value="0" class="form-control form-control-sm">
+                        <input type="text" inputmode="numeric" name="pelunasan_amount" id="returnPelunasanInput" value="0" class="form-control form-control-sm js-rupiah-input">
                     </div>
                     <div class="col-6">
                         <label for="returnPayMethodInput" class="form-label small fw-semibold">Metode Pelunasan</label>

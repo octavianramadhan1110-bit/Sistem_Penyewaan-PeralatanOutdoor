@@ -501,7 +501,7 @@
                                     @csrf
                                     <div class="mb-3">
                                         <label class="form-label small fw-semibold text-dark">Nominal Transfer (Rp)</label>
-                                        <input type="number" name="amount" class="form-control" min="1000" max="{{ $remainingAmount }}"
+                                        <input type="text" inputmode="numeric" name="amount" class="form-control js-rupiah-input"
                                                value="{{ old('amount', $booking->total_price) }}" required>
                                         <div class="form-text fs-xs">
                                             DP {{ $dpPersen }}%: <strong>Rp{{ number_format($dpMinimal, 0, ',', '.') }}</strong> &middot; Lunas: <strong>Rp{{ number_format($booking->total_price, 0, ',', '.') }}</strong>
@@ -548,7 +548,7 @@
             <div class="modal-body small">
                 <div class="mb-3">
                     <label for="editPaymentAmount" class="form-label fw-semibold text-dark">Nominal Transfer (Rp)</label>
-                    <input type="number" name="amount" id="editPaymentAmount" class="form-control form-control-sm" min="1000" required>
+                    <input type="text" inputmode="numeric" name="amount" id="editPaymentAmount" class="form-control form-control-sm js-rupiah-input" required>
                 </div>
                 <div class="mb-3">
                     <label for="editPaymentProof" class="form-label fw-semibold text-dark">Ganti Foto Bukti (Opsional)</label>

@@ -142,6 +142,7 @@
     @include('partials.logout-modal')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/rupiah-input.js') }}?v={{ filemtime(public_path('js/rupiah-input.js')) }}"></script>
     <script src="{{ asset('js/customer/customer.js') }}?v={{ filemtime(public_path('js/customer/customer.js')) }}"></script>
 </body>
 </html>

@@ -110,7 +110,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const paymentMethodSelect = document.getElementById('paymentMethodSelect');
         if (paidAmountInput && paymentMethodGroup && paymentMethodSelect) {
             const syncPaymentMethod = () => {
-                const hasPayment = Number(paidAmountInput.value || 0) > 0;
+                const paidVal = window.parseRupiahValue ? window.parseRupiahValue(paidAmountInput.value) : Number(paidAmountInput.value || 0);
+                const hasPayment = paidVal > 0;
                 paymentMethodGroup.classList.toggle('d-none', !hasPayment);
                 paymentMethodSelect.disabled = !hasPayment;
             };
@@ -145,14 +146,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Helper Hitung Otomatis Total Pelunasan (Sisa Sewa + Denda Telat + Denda Rusak)
     const bindReturnTotals = ({ lateInput, damageInput, payInput, totalLabel, getBaseRemaining }) => {
+        const parseVal = (val) => (window.parseRupiahValue ? window.parseRupiahValue(val) : Number(val || 0));
         const update = () => {
             const base = Math.max(0, Number(getBaseRemaining() || 0));
-            const late = Math.max(0, Number(lateInput?.value || 0));
-            const dmg = Math.max(0, Number(damageInput?.value || 0));
+            const late = Math.max(0, parseVal(lateInput?.value));
+            const dmg = Math.max(0, parseVal(damageInput?.value));
             const grand = base + late + dmg;
 
             if (totalLabel) totalLabel.textContent = formatRupiah(grand);
-            if (payInput) payInput.value = grand;
+            if (payInput) {
+                payInput.value = grand;
+                if (window.formatRupiahInput) window.formatRupiahInput(payInput);
+            }
         };
 
         lateInput?.addEventListener('input', update);
@@ -226,8 +231,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     ? `Sisa sewa belum lunas: ${formatRupiah(modalRemainingSewa)}`
                     : 'Biaya sewa sudah lunas';
             }
-            if (lateFeeInput) lateFeeInput.value = lateFee;
-            if (damageFeeInput) damageFeeInput.value = 0;
+            if (lateFeeInput) {
+                lateFeeInput.value = lateFee;
+                if (window.formatRupiahInput) window.formatRupiahInput(lateFeeInput);
+            }
+            if (damageFeeInput) {
+                damageFeeInput.value = 0;
+                if (window.formatRupiahInput) window.formatRupiahInput(damageFeeInput);
+            }
             syncModalTotal();
         });
     }
