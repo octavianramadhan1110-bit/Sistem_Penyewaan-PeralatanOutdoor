@@ -106,8 +106,8 @@
 
                 <div class="mb-3">
                     <label for="paidAmountInput" class="form-label small fw-semibold">Pembayaran Diterima di Counter (Rp)</label>
-                    <input type="number" name="paid_amount" id="paidAmountInput" min="0"
-                           value="{{ old('paid_amount', 0) }}" class="form-control form-control-sm">
+                    <input type="text" inputmode="numeric" name="paid_amount" id="paidAmountInput"
+                           value="{{ old('paid_amount', 0) }}" class="form-control form-control-sm js-rupiah-input">
                     <small class="text-muted fs-xs">Isi &gt; 0 jika pelanggan membayar langsung (otomatis berstatus terkonfirmasi).</small>
                 </div>
 

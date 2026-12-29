@@ -130,8 +130,8 @@
                             <label class="form-label small fw-semibold">Tarif Denda Tetap per Hari</label>
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
-                                <input type="number" id="dendaNominalInput" name="denda_telat_per_hari" class="form-control"
-                                       value="{{ old('denda_telat_per_hari', $settings['denda_telat_per_hari']) }}" min="0">
+                                <input type="text" inputmode="numeric" id="dendaNominalInput" name="denda_telat_per_hari" class="form-control js-rupiah-input"
+                                       value="{{ old('denda_telat_per_hari', $settings['denda_telat_per_hari']) }}">
                                 <span class="input-group-text">/ hari</span>
                             </div>
                         </div>

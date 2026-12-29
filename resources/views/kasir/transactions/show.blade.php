@@ -318,9 +318,9 @@
                             </select>
                         </div>
                         <div class="col-sm-3">
-                            <input type="number" name="amount" id="recordPayAmount" min="1000"
+                            <input type="text" inputmode="numeric" name="amount" id="recordPayAmount"
                                    value="{{ old('amount', $remainingBalance) }}"
-                                   class="form-control form-control-sm" placeholder="Nominal" required>
+                                   class="form-control form-control-sm js-rupiah-input" placeholder="Nominal" required>
                         </div>
                         <div class="col-sm-3">
                             <input type="text" name="note" id="recordPayNote"
@@ -419,9 +419,9 @@
                                 <label class="form-check-label" for="payModeCustom">Nominal lain</label>
                             </div>
                             <div id="customPelunasanWrap" class="mt-2 {{ $selectedPayMode === 'custom' ? '' : 'd-none' }}">
-                                <input type="number" name="pelunasan_amount" id="pelunasanAmountInput" min="0"
+                                <input type="text" inputmode="numeric" name="pelunasan_amount" id="pelunasanAmountInput"
                                        value="{{ old('pelunasan_amount', $remainingBalance) }}"
-                                       class="form-control form-control-sm" placeholder="Nominal (Rp)">
+                                       class="form-control form-control-sm js-rupiah-input" placeholder="Nominal (Rp)">
                             </div>
                             <div class="mt-2">
                                 <label for="handoverPayMethod" class="form-label fs-xs text-muted mb-1">Metode</label>
@@ -495,19 +495,19 @@
                     <div class="row g-2 mb-2">
                         <div class="col-6">
                             <label for="dendaTelatShow" class="form-label fs-xs text-muted mb-1">Denda Telat (Rp)</label>
-                            <input type="number" name="denda_telat" id="dendaTelatShow" min="0" value="{{ $autoLateFee }}" class="form-control form-control-sm">
+                            <input type="text" inputmode="numeric" name="denda_telat" id="dendaTelatShow" value="{{ $autoLateFee }}" class="form-control form-control-sm js-rupiah-input">
                         </div>
                         <div class="col-6">
                             <label for="dendaRusakShow" class="form-label fs-xs text-muted mb-1">Denda Rusak (Rp)</label>
-                            <input type="number" name="denda_rusak" id="dendaRusakShow" min="0" value="0" class="form-control form-control-sm">
+                            <input type="text" inputmode="numeric" name="denda_rusak" id="dendaRusakShow" value="0" class="form-control form-control-sm js-rupiah-input">
                         </div>
                     </div>
 
                     <div class="row g-2 mb-2">
                         <div class="col-6">
                             <label for="pelunasanReturnShow" class="form-label fs-xs text-muted mb-1">Pelunasan (Rp)</label>
-                            <input type="number" name="pelunasan_amount" id="pelunasanReturnShow" min="0"
-                                   value="{{ $remainingBalance + $autoLateFee }}" class="form-control form-control-sm">
+                            <input type="text" inputmode="numeric" name="pelunasan_amount" id="pelunasanReturnShow"
+                                   value="{{ $remainingBalance + $autoLateFee }}" class="form-control form-control-sm js-rupiah-input">
                         </div>
                         <div class="col-6">
                             <label for="returnPayMethodShow" class="form-label fs-xs text-muted mb-1">Metode</label>
@@ -578,7 +578,7 @@
                         </div>
                         <div class="mb-3">
                             <label for="finalPayAmount" class="form-label fs-xs text-muted mb-1">Nominal (Rp)</label>
-                            <input type="number" name="amount" id="finalPayAmount" min="1000" value="{{ $remainingBalance }}" class="form-control form-control-sm" required>
+                            <input type="text" inputmode="numeric" name="amount" id="finalPayAmount" value="{{ $remainingBalance }}" class="form-control form-control-sm js-rupiah-input" required>
                         </div>
                         <button type="submit" class="btn btn-wb btn-sm w-100 rounded-pill fw-semibold">
                             Catat Pelunasan

@@ -400,8 +400,8 @@ function initBookingDetailHelpers() {
             }
             if (amountInput) {
                 amountInput.value = trigger.dataset.amount || '';
-                if (trigger.dataset.max) {
-                    amountInput.setAttribute('max', trigger.dataset.max);
+                if (window.formatRupiahInput) {
+                    window.formatRupiahInput(amountInput);
                 }
             }
             if (noteInput) {

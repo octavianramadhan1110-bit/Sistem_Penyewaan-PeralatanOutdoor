@@ -59,7 +59,7 @@ function initSettingsLateFee() {
                 const contoh = Math.round(50000 * (pct / 100));
                 simText.textContent = `Simulasi: jika tarif sewa alat Rp50.000/hari dan telat 1 hari, denda = Rp${contoh.toLocaleString('id-ID')}.`;
             } else {
-                const nom = Math.max(0, parseInt(nominalInput ? nominalInput.value : 15000, 10) || 0);
+                const nom = Math.max(0, window.parseRupiahValue ? window.parseRupiahValue(nominalInput ? nominalInput.value : 15000) : (parseInt(nominalInput ? nominalInput.value : 15000, 10) || 0));
                 simText.textContent = `Simulasi: setiap keterlambatan 1 hari dikenakan denda tetap Rp${nom.toLocaleString('id-ID')}.`;
             }
         }
