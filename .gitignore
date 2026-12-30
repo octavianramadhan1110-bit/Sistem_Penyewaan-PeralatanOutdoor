@@ -16,3 +16,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
+.agents/
+AGENTS.md
+DOCS_ALUR_KODE.md
+PERSIAPAN_PRESENTASI.md
