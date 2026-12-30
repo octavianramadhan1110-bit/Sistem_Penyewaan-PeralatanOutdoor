@@ -163,5 +163,5 @@ projectuaspbw/
 | Nama | Peran & Fokus Pengerjaan | Profil |
 | :--- | :--- | :--- |
 | **Muhamad Octavian Ramadhan** | Arsitektur Sistem & Database, Halaman Publik, Modul Pelanggan, Panel Admin, Panel Owner (Analitik & Laporan), serta Modularisasi UI | [GitHub](https://github.com/octavianramadhan1110-bit) |
-| **Fadli Fadillah** | Modul Kasir (Verifikasi Pembayaran, Serah Terima & Pengembalian Alat, Perhitungan Denda), serta Pengujian Sistem (*Testing*) | — |
+| **Fadli Fadillah** | Modul Kasir (Verifikasi Pembayaran, Serah Terima & Pengembalian Alat, Perhitungan Denda), serta Pengujian Sistem (*Testing*) | [GitHub](https://github.com/Fadlifadillah08) |
 | **Rizkiansyah Kusuma Putra** | Dokumentasi & Pengujian Sistem (*Testing*) | — |
