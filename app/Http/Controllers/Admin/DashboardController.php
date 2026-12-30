@@ -37,7 +37,13 @@ class DashboardController extends Controller
         });
 
         $totalTersedia  = (int) $allEquipmentWithAvail->where('is_active', true)->sum('available_stock');
-        $totalDibooking = max(0, $totalStok - $totalTersedia);
+        $totalDisewa    = (int) $allEquipment
+            ->filter(fn (Equipment $item) => !$item->isSaleOnly())
+            ->sum(fn (Equipment $item) => (int) ($bookedQuantities[$item->id] ?? 0));
+        $totalTerjual   = (int) $allEquipment
+            ->filter(fn (Equipment $item) => $item->isSaleOnly())
+            ->sum(fn (Equipment $item) => (int) ($bookedQuantities[$item->id] ?? 0));
+        $totalDibooking = $totalDisewa + $totalTerjual;
         $stokSiapPersen = $totalStok > 0 ? (int) min(100, round(($totalTersedia / $totalStok) * 100)) : 0;
 
         $lowStockItems = $allEquipmentWithAvail
@@ -77,6 +83,8 @@ class DashboardController extends Controller
             'alatNonaktif',
             'totalStok',
             'totalTersedia',
+            'totalDisewa',
+            'totalTerjual',
             'totalDibooking',
             'stokSiapPersen',
             'lowStockItems',

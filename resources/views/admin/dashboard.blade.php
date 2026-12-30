@@ -33,10 +33,11 @@
             <h3 class="fw-bold text-dark mb-1">{{ $totalStok }}</h3>
             <div class="text-muted fs-xs">
                 <span class="text-wb-green fw-semibold">{{ $totalTersedia }} siap</span>
-                @if (($totalDibooking ?? 0) > 0)
-                    <span>&bull; {{ $totalDibooking }} disewa</span>
-                @else
-                    <span>untuk disewa</span>
+                @if (($totalDisewa ?? 0) > 0)
+                    <span>&bull; {{ $totalDisewa }} disewa</span>
+                @endif
+                @if (($totalTerjual ?? 0) > 0)
+                    <span>&bull; {{ $totalTerjual }} terjual</span>
                 @endif
             </div>
         </div>
